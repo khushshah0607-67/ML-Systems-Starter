@@ -1,0 +1,23 @@
+# Byte-compiled / cache
+__pycache__
+*.py[cod]
+*.egg-info
+
+# Environments and tooling caches
+.venv
+.uv
+.mypy_cache
+.pytest_cache
+.ruff_cache
+
+# Build outputs
+build
+dist
+wheels
+
+# Secrets and artifacts
+.env
+.env.*
+!.env.example
+artifacts
+*.joblib
