@@ -1,3 +1,4 @@
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -9,8 +10,8 @@ from ml_systems.models.base import BasePredictor
 from ml_systems.schemas import PredictRequest, PredictResponse
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
+@asynccontextmanager 
+async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     model_path = settings.model_path
     if model_path.exists():
         app.state.predictor = BasePredictor.load(model_path)
